@@ -6,6 +6,7 @@ from datetime import date
 from contextlib import closing
 
 from base_datos import conectar
+from validaciones import validar_ciudad
 
 @dataclass
 class Proyecto:
@@ -32,7 +33,9 @@ class Proyecto:
         if len(self.descripcion) > 500:
             raise ValueError("Descripción demasiado extensa.")
 
-        if not 2 <= len(self.ciudad) <= 80:
+        if not 2 <= len(self.ciudad) <= 80 or not validar_ciudad(
+            self.ciudad
+        ):
             raise ValueError("Ciudad inválida.")
 
         try:
@@ -217,5 +220,4 @@ class RepositorioProyectos:
                 )
 
                 cambiado = cursor.rowcount > 0
-
         return cambiado

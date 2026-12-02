@@ -4,6 +4,7 @@ import sqlite3
 from decimal import Decimal, InvalidOperation
 
 from base_datos import inicializar_base_datos
+from seguridad import exigir_admin, ROL_CONSULTA
 from proyectos import Proyecto, RepositorioProyectos
 
 from servicios_proyectos import (
@@ -136,7 +137,7 @@ def pedir_id():
 
     return proyecto_id
 
-def menu_proyectos():
+def menu_proyectos(rol=ROL_CONSULTA):
     try:
         inicializar_base_datos()
 
@@ -162,6 +163,9 @@ def menu_proyectos():
         ).strip()
 
         try:
+            if opcion in ("1", "3", "4", "5"):
+                exigir_admin(rol)
+
             if opcion == "1":
                 proyecto = solicitar_proyecto()
 
@@ -306,6 +310,9 @@ def menu_proyectos():
 
             else:
                 print("Opción no válida.")
+
+        except PermissionError as error:
+            print(error)
 
         except ValueError as error:
             print(f"Dato inválido: {error}")

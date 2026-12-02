@@ -2,6 +2,7 @@
 import sqlite3
 
 from base_datos import inicializar_base_datos
+from seguridad import exigir_admin, ROL_CONSULTA
 from empleados import Empleado, RepositorioEmpleados
 
 
@@ -13,7 +14,7 @@ def solicitar_datos():
     return Empleado(nombre, cargo, correo)
 
 
-def menu_empleados():
+def menu_empleados(rol=ROL_CONSULTA):
     try:
         inicializar_base_datos()
     except sqlite3.Error:
@@ -34,6 +35,9 @@ def menu_empleados():
         opcion = input("Seleccione una opción: ").strip()
 
         try:
+            if opcion in ("1", "3", "4", "5"):
+                exigir_admin(rol)
+
             if opcion == "1":
                 empleado = solicitar_datos()
                 nuevo_id = repositorio.registrar(empleado)
@@ -129,6 +133,9 @@ def menu_empleados():
 
             else:
                 print("Opción no válida.")
+
+        except PermissionError as error:
+            print(error)
 
         except ValueError as error:
             print(f"Datos inválidos: {error}")

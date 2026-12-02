@@ -62,3 +62,18 @@ El desarrollo de EcoTech Solutions permitió aplicar conocimientos relacionados 
 La utilización de herramientas de inteligencia artificial fue útil para comprender errores y evaluar soluciones, pero también fue necesario probar el código y realizar correcciones para asegurar su funcionamiento.
 
 Este proceso permitió mejorar la estabilidad del sistema y comprender la importancia de validar la información, controlar las excepciones y proteger los datos utilizados por una aplicación.
+
+---
+
+## Actualización Evaluación Sumativa 4
+
+Para la ES4 el proyecto creció con base de datos SQLite, empleados, proyectos y asignaciones. Se revisó la seguridad del conjunto y se hicieron estos cambios:
+
+1. **Control de acceso por roles.** Antes, cualquier usuario autenticado podía modificar datos, y cualquiera podía crear una cuenta desde el menú inicial. Ahora hay roles `admin` y `consulta`, y las acciones de escritura exigen `admin`. Los registros nuevos quedan como `consulta`.
+2. **Bloqueo persistente.** El límite de intentos se reiniciaba al volver al menú de acceso. Ahora, tras 3 fallos, la cuenta se bloquea 5 minutos y el estado se guarda en `usuarios.json`.
+3. **Enumeración de usuarios.** Se unificó el mensaje de error y se equiparó el tiempo de verificación entre usuarios existentes e inexistentes. El registro ya no confirma si un nombre existe.
+4. **Escritura atómica** de `usuarios.json`, para no dejarlo corrupto si el programa se interrumpe al guardar.
+5. **Validaciones.** Los nombres admiten guion y apóstrofe, y la ciudad de un proyecto se valida con la misma regla que las consultas de clima.
+6. **Prueba de la corrección.** Al probar el bloqueo apareció un error propio: el valor por defecto de iteraciones en `_calcular_hash` se fijaba al importar el módulo y no respetaba el valor configurado. Se corrigió y quedó cubierto por pruebas.
+
+Limitaciones que se mantienen: la base SQLite no está cifrada, no hay recuperación de contraseña y los roles se gestionan manualmente.

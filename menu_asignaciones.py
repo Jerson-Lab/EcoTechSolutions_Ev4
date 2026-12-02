@@ -2,6 +2,7 @@
 import sqlite3
 
 from base_datos import inicializar_base_datos
+from seguridad import exigir_admin, ROL_CONSULTA
 from empleados import RepositorioEmpleados
 from proyectos import RepositorioProyectos
 from asignaciones import RepositorioAsignaciones
@@ -30,7 +31,7 @@ def mostrar_asignaciones(asignaciones):
             f"(ID {a.proyecto_id})"
         )
 
-def menu_asignaciones():
+def menu_asignaciones(rol=ROL_CONSULTA):
     try:
         inicializar_base_datos()
 
@@ -53,6 +54,9 @@ def menu_asignaciones():
         opcion = input("Seleccione una opción: ").strip()
 
         try:
+            if opcion in ("1", "4"):
+                exigir_admin(rol)
+
             if opcion == "1":
                 empleados = empleados_repo.listar()
                 proyectos = proyectos_repo.listar()
@@ -145,6 +149,9 @@ def menu_asignaciones():
 
             else:
                 print("Opción no válida.")
+
+        except PermissionError as error:
+            print(error)
 
         except ValueError as error:
             print(f"Dato inválido: {error}")

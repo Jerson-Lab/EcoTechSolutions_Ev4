@@ -23,7 +23,7 @@ class Empleado:
             raise ValueError("Nombre inválido.")
 
         if not re.fullmatch(
-            r"[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]+",
+            r"[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ' -]+",
             self.nombre
         ):
             raise ValueError("El nombre contiene caracteres inválidos.")

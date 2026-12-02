@@ -13,6 +13,6 @@ def validar_contrasena(contrasena):
     return largo_valido and tiene_letra and tiene_numero
 
 def validar_ciudad(ciudad):
-    patron = r"[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]{2,60}"
+    patron = r"[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ -]{2,60}"
 
     return bool(re.fullmatch(patron, ciudad))

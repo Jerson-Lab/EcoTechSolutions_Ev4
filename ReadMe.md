@@ -1,154 +1,67 @@
 # EcoTech Solutions
 
-## 1. Descripción del proyecto
-
-EcoTech Solutions es un sistema desarrollado en Python que permite consultar información externa mediante APIs, incorporando mecanismos de seguridad para proteger el acceso y los datos de los usuarios.
-
-El programa permite consultar las condiciones climáticas de ciudades de Chile y obtener tipos de cambio internacionales para realizar conversiones referenciales a pesos chilenos.
-
-Este proyecto fue desarrollado como parte de la Evaluación Sumativa 3 de la asignatura Programación Orientada a Objeto Seguro.
-
-## 2. Funcionalidades del sistema
-
-**Registro e inicio de sesión**
-
-El sistema permite registrar usuarios, validar sus credenciales e iniciar sesión. Las contraseñas se almacenan mediante hashes generados con PBKDF2-HMAC-SHA256 y un salt aleatorio.
-
-**Consulta del clima**
-
-Mediante la API Open-Meteo, el usuario puede consultar información meteorológica de ciudades chilenas, incluyendo temperatura, humedad, velocidad del viento y estado del tiempo.
-
-**Consulta de tipos de cambio**
-
-Mediante ExchangeRate-API, el sistema permite consultar los valores del dólar estadounidense (USD) y del euro (EUR) y convertir montos a pesos chilenos (CLP).
-
-Los resultados son referenciales y muestran la fecha de actualización de la información.
-
-**Validación de datos**
-
-Se comprueban los datos ingresados por el usuario, incluyendo nombres de usuario, contraseñas, ciudades, monedas y montos. Esto permite rechazar entradas incorrectas antes de procesarlas.
-
-**Manejo de errores**
-
-Se implementaron estructuras `try/except` para controlar problemas de conexión, respuestas inválidas y errores HTTP, como 400, 404, 429 y 500, evitando interrupciones inesperadas en los casos contemplados.
-
-**Control de acceso**
-
-Las funcionalidades de consulta del clima y tipos de cambio se encuentran disponibles únicamente después de iniciar sesión correctamente.
-
-## 3. Tecnologías utilizadas
-
-El proyecto utiliza Python 3 y bibliotecas de su biblioteca estándar:
-
-- `urllib`: conexión con servicios externos mediante HTTPS.
-- `json`: lectura y almacenamiento de datos JSON.
-- `hashlib`: generación de hashes para proteger contraseñas.
-- `secrets`: generación de valores aleatorios seguros y comparación de hashes.
-- `getpass`: ingreso de contraseñas sin mostrarlas en pantalla.
-- `re`: validación de entradas mediante expresiones regulares.
-- `decimal`: cálculos de conversión monetaria con mayor precisión decimal.
-- `unittest`: ejecución de pruebas automáticas.
-- `pathlib`: manejo de rutas de archivos.
-
-APIs utilizadas:
-
-- Open-Meteo: https://open-meteo.com/
-- ExchangeRate-API: https://www.exchangerate-api.com/
-
-## 4. Estructura del proyecto
-
-**main.py:** contiene el menú principal y el menú privado.
-
-**seguridad.py:** permite registrar usuarios, almacenar hashes de contraseñas y verificar credenciales.
-
-**validaciones.py:** contiene las funciones para validar usuarios, contraseñas y ciudades.
-
-**clima.py:** realiza las consultas meteorológicas mediante Open-Meteo.
-
-**monedas.py:** obtiene tipos de cambio y realiza conversiones a pesos chilenos.
-
-**errores_api.py:** contiene mensajes para gestionar diferentes códigos de error HTTP.
-
-**test_ecotech.py:** contiene las pruebas automáticas del sistema.
-
-**ANALISIS_SEGURIDAD_IA.md:** documenta las medidas de seguridad, los errores encontrados, las decisiones técnicas y el uso de inteligencia artificial durante el desarrollo.
-
-**.gitignore:** identifica archivos locales que no deben incluirse en el repositorio.
-
-## 5. Requisitos de ejecución
-
-Para ejecutar el programa es necesario tener instalado Python 3 y disponer de conexión a Internet para consultar las APIs.
-
-El proyecto utiliza bibliotecas incluidas en Python, por lo que no requiere instalar paquetes adicionales.
-
-## 6. Ejecución del programa
-
-Abrir la carpeta del proyecto en Visual Studio Code e ingresar el siguiente comando en la terminal:
-
-`py main.py`
-
-El programa mostrará un menú con las siguientes opciones:
-
-1. Registrar usuario.
-2. Iniciar sesión.
-3. Salir.
-
-Después de iniciar sesión correctamente, se habilitará el menú privado:
-
-1. Consultar clima.
-2. Consultar tipo de cambio.
-3. Cerrar sesión.
-
-## 7. Pruebas automáticas
-
-Se implementaron pruebas automáticas mediante `unittest` para comprobar las validaciones, el registro de usuarios, la autenticación, el procesamiento de respuestas y el manejo de errores HTTP.
-
-Para ejecutar las pruebas se debe utilizar:
-
-`py -m unittest -v test_ecotech`
-
-El resultado esperado es que todas las pruebas finalicen correctamente, mostrando el mensaje `OK`.
-
-**Cantidad de pruebas aprobadas:20/20**
-
-## 8. Medidas de seguridad
-
-Durante el desarrollo se incorporaron diferentes mecanismos para mejorar la protección del sistema:
-
-- Almacenamiento de contraseñas mediante hash y salt aleatorio.
-- Validación de credenciales antes de autorizar el acceso.
-- Restricción de las consultas a usuarios autenticados.
-- Validación de entradas antes de procesar solicitudes.
-- Manejo de excepciones y errores HTTP.
-- Uso de mensajes de error que evitan exponer información técnica innecesaria.
-- Exclusión del archivo de usuarios de la carpeta de entrega.
-
-El archivo `usuarios.json` se genera localmente al registrar usuarios y no debe incluirse en la entrega cuando contiene información real.
-
-## 9. Uso de inteligencia artificial
-
-Durante el desarrollo se utilizó ChatGPT como herramienta de apoyo para comprender funciones, identificar errores, analizar posibles vulnerabilidades y proponer mejoras.
-
-Las sugerencias fueron revisadas mediante la ejecución del programa y pruebas en Visual Studio Code.
-
-Entre las correcciones realizadas se encuentran los ajustes en la validación de respuestas de APIs, la presentación de conversiones monetarias y el tratamiento de errores.
-
-Las decisiones técnicas y las evidencias del proceso se encuentran documentadas en `ANALISIS_SEGURIDAD_IA.md`.
-
-## 10. Limitaciones del proyecto
-
-El sistema corresponde a un prototipo académico.
-
-La consulta meteorológica está limitada a ciudades de Chile y la conversión monetaria admite USD y EUR hacia CLP.
-
-Los tipos de cambio se utilizan únicamente con fines referenciales y no representan cotizaciones bancarias garantizadas.
-
-El sistema requiere conexión a Internet para obtener información actualizada de los servicios externos.
-
-## 11. Conclusión
-
-El desarrollo de EcoTech Solutions permitió aplicar conocimientos de programación en Python, consumo de APIs, procesamiento de JSON y mecanismos de seguridad.
-
-También permitió comprender la importancia de validar la información, proteger las credenciales y controlar los errores para mantener la estabilidad del programa.
-
-La implementación de pruebas automáticas y el análisis del código con apoyo de inteligencia artificial contribuyeron a detectar problemas y mejorar progresivamente el funcionamiento del sistema.
+Aplicación de consola en Python para gestionar **empleados, proyectos y asignaciones**, con persistencia en SQLite, acceso seguro con roles y consulta de servicios externos (clima y tipo de cambio).
+
+Desarrollada para la asignatura **TI3021 Programación Orientada a Objeto Seguro** (Evaluación Sumativa 4). Continúa el proyecto EcoTech Solutions de evaluaciones anteriores, por autorización del docente.
+
+## 1. Funcionalidades
+
+| Módulo | Qué permite |
+| --- | --- |
+| Acceso | Registro e inicio de sesión con contraseñas protegidas (PBKDF2-HMAC-SHA256 + salt). |
+| Roles | `admin` (gestiona todo) y `consulta` (solo lectura y consultas externas). |
+| Empleados | Registrar, listar, modificar, desactivar y reactivar (borrado lógico). |
+| Proyectos | Registrar, listar, modificar, desactivar y reactivar, con presupuesto, moneda y estado. |
+| Asignaciones | Asignar empleados activos a proyectos activos, listar, consultar por proyecto y retirar. |
+| Servicios externos | Clima de ciudades chilenas (Open-Meteo), tipo de cambio USD/EUR a CLP (ExchangeRate-API), y ambos aplicados a un proyecto. |
+| Administración | El admin lista usuarios y cambia sus roles. |
+
+## 2. Seguridad
+
+- **Contraseñas:** PBKDF2-HMAC-SHA256, salt aleatorio de 16 bytes y 600.000 iteraciones; comparación con `secrets.compare_digest`.
+- **Roles:** el primer usuario registrado es `admin`; los siguientes quedan como `consulta` hasta que un admin los cambie. Las cuentas anteriores a la existencia de roles (sin campo `rol`) se tratan como `admin`. Las acciones de escritura exigen rol `admin` en cada menú. El sistema no permite dejar de tener administradores.
+- **Bloqueo persistente:** tras 3 contraseñas incorrectas la cuenta se bloquea 5 minutos. El estado se guarda en `usuarios.json`, por lo que reiniciar el programa no lo evita.
+- **Sin enumeración de usuarios:** el mensaje de error es el mismo para usuario inexistente, clave incorrecta o cuenta bloqueada, y verificar un usuario inexistente tarda lo mismo que uno real. El registro tampoco confirma si un nombre ya existe.
+- **Datos:** consultas SQL parametrizadas, `CHECK`, `UNIQUE` y claves foráneas en SQLite, validación de entradas y escritura atómica de `usuarios.json`.
+- **Repositorio:** `.gitignore` excluye `usuarios.json`, `ecotech.db`, `__pycache__`, `.env` y registros.
+
+## 3. Estructura
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `main.py` | Menú principal, panel privado y administración de usuarios. |
+| `seguridad.py` | Registro, login, roles, bloqueo y persistencia de usuarios. |
+| `validaciones.py` | Validación de usuario, contraseña y ciudad. |
+| `base_datos.py` | Conexión y esquema SQLite. |
+| `empleados.py`, `proyectos.py`, `asignaciones.py` | Entidades (dataclasses) y repositorios. |
+| `menu_empleados.py`, `menu_proyectos.py`, `menu_asignaciones.py` | Menús de consola con control de permisos. |
+| `clima.py`, `monedas.py`, `servicios_proyectos.py`, `errores_api.py` | Consumo de APIs y manejo de errores. |
+| `test_*.py` | Pruebas automáticas (`unittest`). |
+| `TRAZABILIDAD.md` | Requerimientos → módulos → pruebas. |
+| `ANALISIS_SEGURIDAD_IA.md` | Seguridad y uso crítico de IA. |
+
+## 4. Ejecución
+
+Requiere Python 3.10 o superior (se usa `int | None`) y conexión a Internet solo para las consultas externas. No necesita instalar paquetes.
+
+```
+py main.py
+```
+
+La base `ecotech.db` se crea sola al entrar a los menús de gestión. El primer usuario que se registre será administrador.
+
+## 5. Pruebas
+
+```
+py -m unittest discover -v
+```
+
+Son 67 pruebas: 20 de seguridad y APIs (`test_ecotech.py`), 16 de módulos y base de datos (`test_modulos_es4.py`), 11 de integración con APIs simuladas (`test_integracion_es4.py`) y 20 de roles, bloqueo y validaciones (`test_mejoras_es4.py`). Las pruebas con base de datos o usuarios usan carpetas temporales y no tocan los datos reales.
+
+## 6. Limitaciones
+
+- Es un prototipo académico de consola.
+- La base SQLite no está cifrada.
+- Los tipos de cambio son referenciales.
+- El clima y el tipo de cambio dependen de la disponibilidad de los servicios externos.
+- Los roles se asignan por usuario y no hay recuperación de contraseña.
