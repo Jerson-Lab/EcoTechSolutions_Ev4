@@ -6,10 +6,11 @@ from datetime import date
 from contextlib import closing
 
 from base_datos import conectar
+from abstracciones import EntidadValidable, RepositorioConsultable
 from validaciones import validar_ciudad
 
 @dataclass
-class Proyecto:
+class Proyecto(EntidadValidable):
     nombre: str
     descripcion: str
     ciudad: str
@@ -65,7 +66,7 @@ class Proyecto:
         ):
             raise ValueError("Estado de proyecto inválido.")
 
-class RepositorioProyectos:
+class RepositorioProyectos(RepositorioConsultable):
 
     def registrar(self, proyecto):
         proyecto.validar()

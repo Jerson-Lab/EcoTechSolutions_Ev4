@@ -5,9 +5,10 @@ from dataclasses import dataclass
 from contextlib import closing
 
 from base_datos import conectar
+from abstracciones import EntidadValidable, RepositorioConsultable
 
 @dataclass
-class Empleado:
+class Empleado(EntidadValidable):
     nombre: str
     cargo: str
     correo: str
@@ -39,7 +40,7 @@ class Empleado:
         ):
             raise ValueError("Correo electrónico inválido.")
 
-class RepositorioEmpleados:
+class RepositorioEmpleados(RepositorioConsultable):
     def registrar(self, empleado):
         empleado.validar()
 

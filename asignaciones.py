@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from contextlib import closing
 
 from base_datos import conectar
+from abstracciones import RepositorioConsultable
 
 
 @dataclass
@@ -15,7 +16,7 @@ class Asignacion:
     proyecto_id: int
     proyecto_nombre: str
 
-class RepositorioAsignaciones:
+class RepositorioAsignaciones(RepositorioConsultable):
 
     def asignar(self, empleado_id, proyecto_id):
         if (
